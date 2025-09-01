@@ -1,0 +1,22 @@
+{% extends "tasks/layout/base.html" %}
+{% block content %}
+<h2>{{ object.title }}</h2>
+<p><strong>Description:</strong> {{ object.description|default:"(No description)" }}</p>
+<p><strong>Due Date:</strong> {{ object.due_date|default:"Not set" }}</p>
+<p><strong>Status:</strong> 
+  {% if object.is_completed %}
+    <span class="badge bg-success">Completed</span>
+  {% else %}
+    <span class="badge bg-warning">Pending</span>
+  {% endif %}
+</p>
+
+<div class="mt-3">
+  <a href="{% url 'task_edit' object.pk %}" class="btn btn-warning">Edit</a>
+  <a href="{% url 'task_delete' object.pk %}" class="btn btn-danger">Delete</a>
+  {% if not object.is_completed %}
+    <a href="{% url 'task_complete' object.pk %}" class="btn btn-success">Mark Complete</a>
+  {% endif %}
+  <a href="{% url 'task_list' %}" class="btn btn-secondary">Back</a>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "tasks/layout/base.html" %}
+{% block content %}
+<h2>{% if form.instance.pk %}Edit Task{% else %}New Task{% endif %}</h2>
+<form method="post" class="card p-4 shadow-sm">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="{% url 'task_list' %}" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}
